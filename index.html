@@ -49,7 +49,7 @@ async function send(){
   chats[cur].msgs.push({role:'user',text:txt});render();save();
   let load=document.createElement('div');load.className='msg ai';load.textContent='Ricky typing... ⚡';document.getElementById('box').appendChild(load);
   try{
-    let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt,memory,chats:chats[cur].msgs.slice(-10)})});
+    let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt, history:chats[cur].msgs.slice(-12), memory:memory});
     let data=await r.json();load.remove();
     let reply=data.reply||'No wahala bro, try again';
     chats[cur].msgs.push({role:'ai',text:reply});render();save();speak(reply);
